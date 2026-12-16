@@ -76,3 +76,29 @@ setTimeout(function(){var a=im.getBoundingClientRect(),b=k.getBoundingClientRect
 var sc=b.width/a.width,dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
 im.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';s.classList.add('out');
 setTimeout(function(){k.style.opacity=1;s.remove();document.body.style.overflow=''},780)},1500)})();
+
+/* galeria + lightbox. Żeby usunąć zdjęcie, skasuj jego wiersz poniżej */
+(function(){var G=[
+["zjezdzalnia","Kolorowa zjeżdżalnia wodna",540,720],["park-linowy","Park linowy",720,540],["dino","Dinozaur",542,720],
+["piana-dzieci","Impreza z pianą",720,540],["karuzela","Karuzela łańcuchowa",720,540],["krolik-i-mis","Króliczek i miś tańczą z dziećmi",540,720],
+["strefa-wodna","Strefa wodna",540,720],["szachy-giganty","Szachy giganty",720,540],["tunel-swietlny","Tunel świetlny",540,720],
+["mis-samochodzik","Miś polarny przy samochodziku",540,720],["park-trampoliny","Park trampolin",720,540],["rozowe-drzewo","Różowe drzewo z huśtawkami",540,720],
+["wedkowanie","Wędkowanie w fontannie z żabami",540,720],["grinch","Grinch na rowerku",540,720],["dino-plaza","Dinozaur na plaży",540,720],
+["dino-w-pianie","Dinozaur w pianie",540,720],["giganci-krzeslo","Gigantyczne krzesło i stół",540,720],["publicznosc","Wspólna zabawa na scenie",720,542]];
+var box=document.getElementById('gal');if(!box)return;var cur=0,lb,li,lt,last;
+G.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Powiększ: '+g[1]);
+b.innerHTML='<img src="img/foto/t/'+g[0]+'.webp" alt="'+g[1]+'" loading="lazy" width="'+g[2]+'" height="'+g[3]+'">';
+b.addEventListener('click',function(){open(i,b)});box.appendChild(b)});
+function build(){lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Galeria zdjęć');
+lb.innerHTML='<button class="lc" type="button" aria-label="Zamknij">×</button><button class="lp" type="button" aria-label="Poprzednie">‹</button><img alt=""><button class="ln" type="button" aria-label="Następne">›</button><div class="lt"></div>';
+document.body.appendChild(lb);li=lb.querySelector('img');lt=lb.querySelector('.lt');
+lb.querySelector('.lc').onclick=close;lb.querySelector('.lp').onclick=function(e){e.stopPropagation();go(-1)};lb.querySelector('.ln').onclick=function(e){e.stopPropagation();go(1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1);x0=null});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)})}
+function show(){var g=G[cur];li.src='img/foto/'+g[0]+'.webp';li.alt=g[1];lt.textContent=g[1]+'  ·  '+(cur+1)+' / '+G.length}
+function open(i,from){if(!lb)build();last=from;cur=i;show();lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lc').focus()}
+function go(d){cur=(cur+d+G.length)%G.length;show()}
+function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+})();
