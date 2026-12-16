@@ -301,3 +301,6 @@ nav:has(#burger[aria-expanded="true"])+#mm{top:12px;padding-top:70px;border-radi
 #pp .ppx{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:var(--c1);color:#fff;font-size:1.6rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0005;z-index:1}
 @media(prefers-reduced-motion:reduce){#pp,#pp .ppc{transition:none}}
 #pp .ppx:focus,#pp .ppx:focus-visible{outline:none}
+/* brak przesuwania strony na boki (iPhone) */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
