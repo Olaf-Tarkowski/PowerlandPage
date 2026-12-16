@@ -291,3 +291,13 @@ nav:has(#burger[aria-expanded="true"])+#mm{top:12px;padding-top:70px;border-radi
 }
 
 @media(min-width:981px){#mm{display:none!important}}
+/* komunikat na start (js/popup.js) */
+#pp{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:#0009;backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+#pp.on{opacity:1}
+#pp .ppc{position:relative;max-width:min(560px,100%);max-height:100%;transform:scale(.94);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#pp.on .ppc{transform:none}
+#pp .ppc a{display:block}
+#pp img{display:block;max-width:100%;max-height:calc(100vh - 32px);width:auto;height:auto;border-radius:22px;box-shadow:0 20px 70px #0008}
+#pp .ppx{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:var(--c1);color:#fff;font-size:1.6rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 18px #0005;z-index:1}
+@media(prefers-reduced-motion:reduce){#pp,#pp .ppc{transition:none}}
+#pp .ppx:focus,#pp .ppx:focus-visible{outline:none}
