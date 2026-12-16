@@ -175,3 +175,12 @@ footer{background:var(--c4);color:#ffffffb3;text-align:center;padding:24px;margi
 @keyframes hop{50%{transform:translate(-50%,-125%)}}@keyframes sh{50%{transform:scale(.6);opacity:.5}}
 .mpb{padding:24px 26px 28px}.mpb p{color:var(--mut);margin:6px 0 14px}.mpb .btn{padding:10px 20px;margin:4px 6px 0 0;box-shadow:none;font-size:.9rem}.mpb .btn.alt{background:var(--c4)}
 @media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+
+/* intro: kleks wskakuje i leci do logo w nawigacji */
+.logo{display:flex;align-items:center;gap:8px}
+.nk{height:32px;width:auto;display:block}
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .75s ease,backdrop-filter .75s ease,-webkit-backdrop-filter .75s ease;animation:splashfail .01s 4s forwards}
+#splash.out{background:transparent;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);pointer-events:none}
+#splash img{width:min(300px,64vw);height:auto;animation:kpop .9s cubic-bezier(.34,1.56,.64,1);transition:transform .75s cubic-bezier(.65,0,.35,1)}
+@keyframes kpop{0%{transform:scale(0) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes splashfail{to{visibility:hidden;pointer-events:none}}
