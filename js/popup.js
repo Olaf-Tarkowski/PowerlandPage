@@ -36,8 +36,8 @@ function close(){if(!box)return;box.classList.remove('on');document.body.style.o
 function key2(e){if(e.key==='Escape')close()}
 function open(){
  last=document.activeElement;
- box=document.createElement('div');box.id='pp';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Komunikat');
- var img='<img src="'+U.image+'" alt="'+U.alt.replace(/"/g,'&quot;')+'">';
+ box=document.createElement('div');box.id='pp';box.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);overflow:auto';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Komunikat');
+ var img='<img style="display:block;max-width:100%;max-height:calc(100vh - 32px);width:auto;height:auto" src="'+U.image+'" alt="'+U.alt.replace(/"/g,'&quot;')+'">';
  box.innerHTML='<div class="ppc"><button type="button" class="ppx" aria-label="Zamknij komunikat">&times;</button>'+(U.link?'<a href="'+U.link+'">'+img+'</a>':img)+'</div>';
  document.body.appendChild(box);document.body.style.overflow='hidden';
  box.addEventListener('click',function(e){if(e.target===box||e.target.closest('.ppx')||(U.link&&e.target.closest('a')))close()});
